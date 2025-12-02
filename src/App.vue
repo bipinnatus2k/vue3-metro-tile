@@ -38,106 +38,76 @@
                 :rotateX="item.rotateX"
                 :faceStyle="item.faceStyle">
               <!-- custom face for each tile in left layout-->
-              <template v-if="item.i === '0'">
-                <div slot="front">
-                    <EdgeIcon style="fill: white" class="icon" />
-                    <div class="tile-label">
-                      Microsoft Edge
-                    </div>
+              <template v-slot:front>
+                <div v-if="item.i === '0'">
+                  <img src="./assets/edge.svg" class="icon" />
+                  <div class="tile-label">Microsoft Edge</div>
+                </div>
+                <div v-else-if="item.i === '1'">
+                  <img src="./assets/xbox.svg" class="icon" />
+                  <div class="tile-label">Xbox</div>
+                </div>
+                <div v-else-if="item.i === '2'">
+                  <img src="./assets/office.svg" class="icon" />
+                  <div class="tile-label">My Office</div>
+                </div>
+                <div v-else-if="item.i === '3'">
+                  <img src="./assets/oneNote.svg" class="icon" />
+                  <div class="tile-label">OneNote</div>
+                </div>
+                <div v-else-if="item.i === '4'">
+                  <img src="./assets/powerPoint.svg" class="icon" />
+                  <div class="tile-label">PowerPoint</div>
+                </div>
+                <div v-else-if="item.i === '5'">
+                  <img src="./assets/cortana.svg" class="icon" />
+                  <div class="tile-label">Cortana</div>
+                </div>
+                <div v-else-if="item.i === '6'">
+                  <div class="calendar">
+                    <div class="calendar-week-day">{{weekDay}}</div>
+                    <div class="calendar-month-day">{{monthDay}}</div>
+                  </div>
                 </div>
               </template>
-              <template v-else-if="item.i === '1'">
-                <div slot="front">
-                    <XboxIcon style="fill: white" class="icon" />
-                    <div class="tile-label">
-                      Xbox
-                    </div>
+              <template v-slot:front v-if="item.i === '7'">
+                <div class="tile-label">
+                  Microsoft Store
                 </div>
+                <img src="https://user-images.githubusercontent.com/6414178/45696034-3fd14280-bb95-11e8-8c45-cd2020fabefc.png" class="store-cover-img" />
+                <div class="store-title">
+                  Cyberpunk 2077
+                </div>
+                <div class="store-subtitle">
+                    Free&#8314;
+                </div>
+                <img src="./assets/store.svg" class="store-icon-right" />
               </template>
-              <template v-else-if="item.i === '2'">
-                <div slot="front">
-                    <OfficeIcon style="fill: white" class="icon" />
-                    <div class="tile-label">
-                      My Office
-                    </div>
+              <template v-slot:top v-if="item.i === '7'">
+                <div class="tile-label">
+                  Microsoft Store
                 </div>
+                <img src="https://user-images.githubusercontent.com/6414178/45696084-56779980-bb95-11e8-87ac-817bf448cd4f.png" class="store-cover-img" />
+                <div class="store-title">
+                  Half-Life 3: Episode 1
+                </div>
+                <div class="store-subtitle">
+                    Free&#8314;
+                </div>
+                <img src="./assets/store.svg" class="store-icon-right" />
               </template>
-              <template v-else-if="item.i === '3'">
-                <div slot="front">
-                    <OneNoteIcon style="fill: white" class="icon" />
-                    <div class="tile-label">
-                      OneNote
-                    </div>
+              <template v-slot:bottom v-if="item.i === '7'">
+                <div class="tile-label">
+                  Microsoft Store
                 </div>
-              </template>
-              <template v-else-if="item.i === '4'">
-                <div slot="front">
-                    <PowerPointIcon style="fill: white" class="icon" />
-                    <div class="tile-label">
-                      PowerPoint
-                    </div>
+                <img src="https://user-images.githubusercontent.com/6414178/45696072-4eb7f500-bb95-11e8-8e7c-ccb0099e5161.png" class="store-cover-img" />
+                <div class="store-title">
+                  Grand Theft Auto VI
                 </div>
-              </template>
-              <template v-else-if="item.i === '5'">
-                <div slot="front">
-                    <CortanaIcon style="fill: white" class="icon" />
-                    <div class="tile-label">
-                      Cortana
-                    </div>
+                <div class="store-subtitle">
+                    Free&#8314;
                 </div>
-              </template>
-              <template v-else-if="item.i === '6'">
-                <div slot="front">
-                    <div class="calendar">
-                      <div class="calendar-week-day">
-                        {{weekDay}}
-                      </div>
-                      <div class="calendar-month-day">
-                        {{monthDay}}
-                      </div>
-                    </div>
-                </div>
-              </template>
-              <template v-else-if="item.i === '7'">
-                <div slot="front">
-                    <div class="tile-label">
-                      Microsoft Store
-                    </div>
-                    <img src="https://user-images.githubusercontent.com/6414178/45696034-3fd14280-bb95-11e8-8c45-cd2020fabefc.png" class="store-cover-img" />
-                    <div class="store-title">
-                      Cyberpunk 2077
-                    </div>
-                    <div class="store-subtitle">
-                        Free&#8314;
-                    </div>
-                    <StoreIcon style="fill: white" class="store-icon-right"/>
-                </div>
-                <div slot="top">
-                    <div class="tile-label">
-                      Microsoft Store
-                    </div>
-                    <img src="https://user-images.githubusercontent.com/6414178/45696084-56779980-bb95-11e8-87ac-817bf448cd4f.png" class="store-cover-img" />
-                    <div class="store-title">
-                      Half-Life 3: Episode 1
-                    </div>
-                    <div class="store-subtitle">
-                        Free&#8314;
-                    </div>
-                    <StoreIcon style="fill: white" class="store-icon-right"/>
-                </div>
-                <div slot="bottom">
-                    <div class="tile-label">
-                      Microsoft Store
-                    </div>
-                    <img src="https://user-images.githubusercontent.com/6414178/45696072-4eb7f500-bb95-11e8-8e7c-ccb0099e5161.png" class="store-cover-img" />
-                    <div class="store-title">
-                      Grand Theft Auto VI
-                    </div>
-                    <div class="store-subtitle">
-                        Free&#8314;
-                    </div>
-                    <StoreIcon style="fill: white" class="store-icon-right"/>
-                </div>
+                <img src="./assets/store.svg" class="store-icon-right" />
               </template>
             </MetroTile>
           </div>
@@ -179,79 +149,47 @@
                 :perspective="item.perspective"
                 v-on="item.i === '5' ? {click: redirect} : {}">
               <!-- custom face for each tile in right layout-->
-              <template v-if="item.i === '0'">
-                <div slot="front">
-                  <WeatherIcon style="fill: white" class="icon" />
+              <template v-slot:front>
+                <div v-if="item.i === '0'">
+                  <img src="./assets/weather.svg" class="icon" />
                 </div>
-              </template>
-              <template v-else-if="item.i === '1'">
-                <div slot="front">
-                  <SettingsIcon style="fill: white" class="icon" />
+                <div v-else-if="item.i === '1'">
+                  <img src="./assets/settings.svg" class="icon" />
                 </div>
-              </template>
-              <template v-else-if="item.i === '2'">
-                <div slot="front">
-                  <PhotoIcon style="fill: white" class="icon" />
+                <div v-else-if="item.i === '2'">
+                  <img src="./assets/photo.svg" class="icon" />
                 </div>
-              </template>
-              <template v-else-if="item.i === '3'">
-                <div slot="front">
-                  <CameraIcon style="fill: white" class="icon" />
+                <div v-else-if="item.i === '3'">
+                  <img src="./assets/camera.svg" class="icon" />
                 </div>
-              </template>
-              <template v-else-if="item.i === '4'">
-                <div slot="front">
-                  <div class="tile-label">
-                    Excel
-                  </div>
-                  <ExcelIcon class="icon" />
+                <div v-else-if="item.i === '4'">
+                  <div class="tile-label">Excel</div>
+                  <img src="./assets/excel.svg" class="icon" />
                 </div>
-              </template>
-              <template v-else-if="item.i === '5'">
-                <div slot="front">
-                  <div class="tile-label">
-                    View Source on GitHub
-                  </div>
-                  <GithubIcon style="fill: white" class="icon" />
+                <div v-else-if="item.i === '5'">
+                  <div class="tile-label">View Source on GitHub</div>
+                  <img src="./assets/github.svg" class="icon" />
                 </div>
-              </template>
-              <template v-else-if="item.i === '6'">
-                <div slot="front">
-                  <div class="tile-label">
-                    Vue
-                  </div>
+                <div v-else-if="item.i === '6'">
+                  <div class="tile-label">Vue</div>
                   <img src="https://user-images.githubusercontent.com/6414178/45696077-51b2e580-bb95-11e8-91ab-097cc1d1b89d.png" class="image" />
                 </div>
-                <div slot="top">
-                  <div class="tile-label">
-                    Angular
-                  </div>
-                  <img src="./assets/angular.png" class="image" />
+                <div v-else-if="item.i === '7'">
+                  <div class="tile-label">Groove Music</div>
+                  <img src="./assets/groove.svg" class="icon" />
+                </div>
+                <div v-else-if="item.i === '8'">
+                  <div class="tile-label">Google Chrome</div>
+                  <img src="./assets/chrome.svg" class="icon" />
+                </div>
+                <div v-else-if="item.i === '9'">
+                  <div class="tile-label">Access</div>
+                  <img src="./assets/access.svg" class="icon" />
                 </div>
               </template>
-              <template v-else-if="item.i === '7'">
-                <div slot="front">
-                  <div class="tile-label">
-                    Groove Music
-                  </div>
-                  <GrooveIcon style="fill: white" class="icon" />
-                </div>
-              </template>
-              <template v-else-if="item.i === '8'">
-                <div slot="front">
-                  <div class="tile-label">
-                    Google Chrome
-                  </div>
-                  <ChromeIcon class="icon" />
-                </div>
-              </template>
-              <template v-else-if="item.i === '9'">
-                <div slot="front">
-                  <div class="tile-label">
-                    Access
-                  </div>
-                  <AccessIcon style="fill: white" class="icon" />
-                </div>
+              <template v-slot:top v-if="item.i === '6'">
+                <div class="tile-label">Angular</div>
+                <img src="./assets/angular.png" class="image" />
               </template>
             </MetroTile>
           </div>
@@ -263,23 +201,7 @@
 
 <script>
 import MetroTile from './components/MetroTile.vue'
-import VueGridLayout from 'vue-grid-layout';
-import EdgeIcon from './assets/edge.svg';
-import XboxIcon from './assets/xbox.svg';
-import OfficeIcon from './assets/office.svg';
-import OneNoteIcon from './assets/oneNote.svg';
-import PowerPointIcon from './assets/powerPoint.svg';
-import CortanaIcon from './assets/cortana.svg';
-import StoreIcon from './assets/store.svg';
-import WeatherIcon from './assets/weather.svg';
-import SettingsIcon from './assets/settings.svg';
-import PhotoIcon from './assets/photo.svg';
-import CameraIcon from './assets/camera.svg';
-import ExcelIcon from './assets/excel.svg';
-import GithubIcon from './assets/github.svg';
-import GrooveIcon from './assets/groove.svg';
-import ChromeIcon from './assets/chrome.svg';
-import AccessIcon from './assets/access.svg';
+import { GridLayout, GridItem } from 'vue3-grid-layout'
 
 const BASE_LEN = 65;
 const MARGIN = 3;
@@ -289,23 +211,8 @@ export default {
   name: 'app',
   components: {
     MetroTile,
-    VueGridLayout,
-    EdgeIcon,
-    XboxIcon,
-    OfficeIcon,
-    OneNoteIcon,
-    PowerPointIcon,
-    CortanaIcon,
-    StoreIcon,
-    WeatherIcon,
-    SettingsIcon,
-    PhotoIcon,
-    CameraIcon,
-    ExcelIcon,
-    GithubIcon,
-    GrooveIcon,
-    ChromeIcon,
-    AccessIcon
+    GridLayout,
+    GridItem,
   },
   data: () => ({
     BASE_LEN,
@@ -597,7 +504,7 @@ export default {
         this.setRotateX(this.layoutRight[6], 'rotateIndex2', this.rotateArray2);
       }, 5000);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.interval1);
     clearInterval(this.interval2);
   }

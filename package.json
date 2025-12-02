@@ -23,21 +23,23 @@
     "url": "https://github.com/yuanfux/vue-metro-tile.git"
   },
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build --dest docs",
-    "build-lib": "vue-cli-service build --target lib ./src/components/MetroTile.vue",
-    "lint": "vue-cli-service lint"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:lib": "vite build --config vite.lib.config.ts"
   },
   "dependencies": {
-    "vue": "^2.6.10"
+    "vue": "^3.4.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "^3.9.2",
-    "@vue/cli-plugin-eslint": "^3.9.2",
-    "@vue/cli-service": "^3.9.2",
-    "vue-grid-layout": "^2.3.4",
-    "vue-svg-loader": "^0.12.0",
-    "vue-template-compiler": "^2.6.10"
+    "@babel/eslint-parser": "^7.23.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "@vue/compiler-sfc": "^3.4.0",
+    "autoprefixer": "^10.4.22",
+    "eslint-plugin-vue": "^9.22.0",
+    "postcss": "^8.5.6",
+    "vite": "^5.0.0",
+    "vue3-grid-layout": "^1.0.0"
   },
   "eslintConfig": {
     "root": true,
@@ -45,12 +47,15 @@
       "node": true
     },
     "extends": [
-      "plugin:vue/essential",
+      "plugin:vue/vue3-essential",
       "eslint:recommended"
     ],
-    "rules": {},
+    "rules": {
+      "vue/valid-v-slot": "off"
+    },
     "parserOptions": {
-      "parser": "babel-eslint"
+      "parser": "@babel/eslint-parser",
+      "requireConfigFile": false
     }
   },
   "postcss": {
