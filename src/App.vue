@@ -39,37 +39,37 @@
                 :faceStyle="item.faceStyle">
               <!-- custom face for each tile in left layout-->
               <template v-slot:front>
-                <div v-if="item.i === '0'">
+                <div v-if="item.i === 'L0'">
                   <EdgeIcon class="icon" style="fill: white" />
                   <div class="tile-label">Microsoft Edge</div>
                 </div>
-                <div v-else-if="item.i === '1'">
+                <div v-else-if="item.i === 'L1'">
                   <XboxIcon class="icon" style="fill: white" />
                   <div class="tile-label">Xbox</div>
                 </div>
-                <div v-else-if="item.i === '2'">
+                <div v-else-if="item.i === 'L2'">
                   <OfficeIcon class="icon" style="fill: white" />
                   <div class="tile-label">My Office</div>
                 </div>
-                <div v-else-if="item.i === '3'">
+                <div v-else-if="item.i === 'L3'">
                   <OneNoteIcon class="icon" style="fill: white" />
                   <div class="tile-label">OneNote</div>
                 </div>
-                <div v-else-if="item.i === '4'">
+                <div v-else-if="item.i === 'L4'">
                   <PowerPointIcon class="icon" style="fill: white" />
                   <div class="tile-label">PowerPoint</div>
                 </div>
-                <div v-else-if="item.i === '5'">
+                <div v-else-if="item.i === 'L5'">
                   <CortanaIcon class="icon" style="fill: white" />
                   <div class="tile-label">Cortana</div>
                 </div>
-                <div v-else-if="item.i === '6'">
+                <div v-else-if="item.i === 'L6'">
                   <div class="calendar">
                     <div class="calendar-week-day">{{weekDay}}</div>
                     <div class="calendar-month-day">{{monthDay}}</div>
                   </div>
                 </div>
-                <div v-else-if="item.i === '7'">
+                <div v-else-if="item.i === 'L7'">
                   <div class="tile-label">Microsoft Store</div>
                   <img src="https://user-images.githubusercontent.com/6414178/45696034-3fd14280-bb95-11e8-8c45-cd2020fabefc.png" class="store-cover-img" />
                   <div class="store-title">Cyberpunk 2077</div>
@@ -78,7 +78,7 @@
                 </div>
               </template>
               <template v-slot:top>
-                <div v-if="item.i === '7'">
+                <div v-if="item.i === 'L7'">
                   <div class="tile-label">Microsoft Store</div>
                   <img src="https://user-images.githubusercontent.com/6414178/45696084-56779980-bb95-11e8-87ac-817bf448cd4f.png" class="store-cover-img" />
                   <div class="store-title">Half-Life 3: Episode 1</div>
@@ -87,7 +87,7 @@
                 </div>
               </template>
               <template v-slot:bottom>
-                <div v-if="item.i === '7'">
+                <div v-if="item.i === 'L7'">
                   <div class="tile-label">Microsoft Store</div>
                   <img src="https://user-images.githubusercontent.com/6414178/45696072-4eb7f500-bb95-11e8-8e7c-ccb0099e5161.png" class="store-cover-img" />
                   <div class="store-title">Grand Theft Auto VI</div>
@@ -133,49 +133,49 @@
                 :backStyle="item.backStyle"
                 :bottomStyle="item.bottomStyle"
                 :perspective="item.perspective"
-                v-on="item.i === '5' ? {click: redirect} : {}">
+                v-on="item.i === 'R5' ? {click: redirect} : {}">
               <!-- custom face for each tile in right layout-->
               <template v-slot:front>
-                <div v-if="item.i === '0'">
+                <div v-if="item.i === 'R0'">
                   <WeatherIcon class="icon" style="fill: white" />
                 </div>
-                <div v-else-if="item.i === '1'">
+                <div v-else-if="item.i === 'R1'">
                   <SettingsIcon class="icon" style="fill: white" />
                 </div>
-                <div v-else-if="item.i === '2'">
+                <div v-else-if="item.i === 'R2'">
                   <PhotoIcon class="icon" style="fill: white" />
                 </div>
-                <div v-else-if="item.i === '3'">
+                <div v-else-if="item.i === 'R3'">
                   <CameraIcon class="icon" style="fill: white" />
                 </div>
-                <div v-else-if="item.i === '4'">
+                <div v-else-if="item.i === 'R4'">
                   <div class="tile-label">Excel</div>
                   <ExcelIcon class="icon" />
                 </div>
-                <div v-else-if="item.i === '5'">
+                <div v-else-if="item.i === 'R5'">
                   <div class="tile-label">View Source on GitHub</div>
                   <GithubIcon class="icon" style="fill: white" />
                 </div>
-                <div v-else-if="item.i === '6'">
+                <div v-else-if="item.i === 'R6'">
                   <div class="tile-label">Vue</div>
                   <img src="https://user-images.githubusercontent.com/6414178/45696077-51b2e580-bb95-11e8-91ab-097cc1d1b89d.png" class="image" />
                 </div>
-                <div v-else-if="item.i === '7'">
+                <div v-else-if="item.i === 'R7'">
                   <div class="tile-label">Groove Music</div>
                   <GrooveIcon class="icon" style="fill: white" />
                 </div>
-                <div v-else-if="item.i === '8'">
+                <div v-else-if="item.i === 'R8'">
                   <div class="tile-label">Google Chrome</div>
                   <ChromeIcon class="icon" />
                 </div>
-                <div v-else-if="item.i === '9'">
+                <div v-else-if="item.i === 'R9'">
                   <div class="tile-label">Access</div>
                   <AccessIcon class="icon" style="fill: white" />
                 </div>
               </template>
               <template v-slot:top>
-                <div v-if="item.i === '6'" class="tile-label">Angular</div>
-                <img v-if="item.i === '6'" src="./assets/angular.png" class="image" />
+                <div v-if="item.i === 'R6'" class="tile-label">Angular</div>
+                <img v-if="item.i === 'R6'" src="./assets/angular.png" class="image" />
               </template>
             </MetroTile>
           </div>
@@ -240,7 +240,7 @@ export default {
         y: 0,
         w: 4,
         h: 2,
-        i: "0",
+        i: "L0",
         width: BASE_LEN*4 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -253,7 +253,7 @@ export default {
         y: 2,
         w: 4,
         h: 2,
-        i: "1",
+        i: "L1",
         width: BASE_LEN*4 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -266,7 +266,7 @@ export default {
         y: 4,
         w: 4,
         h: 2,
-        i: "2",
+        i: "L2",
         width: BASE_LEN*4 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -279,7 +279,7 @@ export default {
         y: 0,
         w: 2,
         h: 2,
-        i: "3",
+        i: "L3",
         width: BASE_LEN*2 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -292,7 +292,7 @@ export default {
         y: 4,
         w: 2,
         h: 2,
-        i: "4",
+        i: "L4",
         width: BASE_LEN*2 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -305,7 +305,7 @@ export default {
         y: 2,
         w: 2,
         h: 2,
-        i: "5",
+        i: "L5",
         width: BASE_LEN*2 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -318,7 +318,7 @@ export default {
         y: 6,
         w: 2,
         h: 2,
-        i: "6",
+        i: "L6",
         width: BASE_LEN*2 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -331,7 +331,7 @@ export default {
         y: 6,
         w: 4,
         h: 2,
-        i: "7",
+        i: "L7",
         width: BASE_LEN*4 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -346,7 +346,7 @@ export default {
         y: 0,
         w: 1,
         h: 1,
-        i: "0",
+        i: "R0",
         width: BASE_LEN - MARGIN*2,
         height: BASE_LEN - MARGIN*2,
         rotateX: 0,
@@ -359,7 +359,7 @@ export default {
         y: 0,
         w: 1,
         h: 1,
-        i: "1",
+        i: "R1",
         width: BASE_LEN - MARGIN*2,
         height: BASE_LEN - MARGIN*2,
         rotateX: 0,
@@ -372,7 +372,7 @@ export default {
         y: 1,
         w: 1,
         h: 1,
-        i: "2",
+        i: "R2",
         width: BASE_LEN - MARGIN*2,
         height: BASE_LEN - MARGIN*2,
         rotateX: 0,
@@ -385,7 +385,7 @@ export default {
         y: 1,
         w: 1,
         h: 1,
-        i: "3",
+        i: "R3",
         width: BASE_LEN - MARGIN*2,
         height: BASE_LEN - MARGIN*2,
         rotateX: 0,
@@ -398,7 +398,7 @@ export default {
         y: 0,
         w: 4,
         h: 2,
-        i: "4",
+        i: "R4",
         width: BASE_LEN*4 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -411,7 +411,7 @@ export default {
         y: 2,
         w: 4,
         h: 4,
-        i: "5",
+        i: "R5",
         width: BASE_LEN*4 - MARGIN*2,
         height: BASE_LEN*4 - MARGIN*2,
         rotateX: 0,
@@ -424,7 +424,7 @@ export default {
         y: 2,
         w: 2,
         h: 2,
-        i: "6",
+        i: "R6",
         width: BASE_LEN*2 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -447,7 +447,7 @@ export default {
         y: 4,
         w: 2,
         h: 2,
-        i: "7",
+        i: "R7",
         width: BASE_LEN*2 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -460,7 +460,7 @@ export default {
         y: 6,
         w: 4,
         h: 2,
-        i: "8",
+        i: "R8",
         width: BASE_LEN*4 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
@@ -473,7 +473,7 @@ export default {
         y: 6,
         w: 2,
         h: 2,
-        i: "9",
+        i: "R9",
         width: BASE_LEN*2 - MARGIN*2,
         height: BASE_LEN*2 - MARGIN*2,
         rotateX: 0,
