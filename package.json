@@ -51,9 +51,7 @@
       "plugin:vue/vue3-essential",
       "eslint:recommended"
     ],
-    "rules": {
-      "vue/valid-v-slot": "off"
-    },
+    "rules": {},
     "parserOptions": {
       "parser": "@babel/eslint-parser",
       "requireConfigFile": false

@@ -69,45 +69,31 @@
                     <div class="calendar-month-day">{{monthDay}}</div>
                   </div>
                 </div>
+                <div v-else-if="item.i === '7'">
+                  <div class="tile-label">Microsoft Store</div>
+                  <img src="https://user-images.githubusercontent.com/6414178/45696034-3fd14280-bb95-11e8-8c45-cd2020fabefc.png" class="store-cover-img" />
+                  <div class="store-title">Cyberpunk 2077</div>
+                  <div class="store-subtitle">Free&#8314;</div>
+                  <StoreIcon class="store-icon-right" style="fill: white" />
+                </div>
               </template>
-              <template v-slot:front v-if="item.i === '7'">
-                <div class="tile-label">
-                  Microsoft Store
+              <template v-slot:top>
+                <div v-if="item.i === '7'">
+                  <div class="tile-label">Microsoft Store</div>
+                  <img src="https://user-images.githubusercontent.com/6414178/45696084-56779980-bb95-11e8-87ac-817bf448cd4f.png" class="store-cover-img" />
+                  <div class="store-title">Half-Life 3: Episode 1</div>
+                  <div class="store-subtitle">Free&#8314;</div>
+                  <StoreIcon class="store-icon-right" style="fill: white" />
                 </div>
-                <img src="https://user-images.githubusercontent.com/6414178/45696034-3fd14280-bb95-11e8-8c45-cd2020fabefc.png" class="store-cover-img" />
-                <div class="store-title">
-                  Cyberpunk 2077
-                </div>
-                <div class="store-subtitle">
-                    Free&#8314;
-                </div>
-                <StoreIcon class="store-icon-right" style="fill: white" />
               </template>
-              <template v-slot:top v-if="item.i === '7'">
-                <div class="tile-label">
-                  Microsoft Store
+              <template v-slot:bottom>
+                <div v-if="item.i === '7'">
+                  <div class="tile-label">Microsoft Store</div>
+                  <img src="https://user-images.githubusercontent.com/6414178/45696072-4eb7f500-bb95-11e8-8e7c-ccb0099e5161.png" class="store-cover-img" />
+                  <div class="store-title">Grand Theft Auto VI</div>
+                  <div class="store-subtitle">Free&#8314;</div>
+                  <StoreIcon class="store-icon-right" style="fill: white" />
                 </div>
-                <img src="https://user-images.githubusercontent.com/6414178/45696084-56779980-bb95-11e8-87ac-817bf448cd4f.png" class="store-cover-img" />
-                <div class="store-title">
-                  Half-Life 3: Episode 1
-                </div>
-                <div class="store-subtitle">
-                    Free&#8314;
-                </div>
-                <StoreIcon class="store-icon-right" style="fill: white" />
-              </template>
-              <template v-slot:bottom v-if="item.i === '7'">
-                <div class="tile-label">
-                  Microsoft Store
-                </div>
-                <img src="https://user-images.githubusercontent.com/6414178/45696072-4eb7f500-bb95-11e8-8e7c-ccb0099e5161.png" class="store-cover-img" />
-                <div class="store-title">
-                  Grand Theft Auto VI
-                </div>
-                <div class="store-subtitle">
-                    Free&#8314;
-                </div>
-                <StoreIcon class="store-icon-right" style="fill: white" />
               </template>
             </MetroTile>
           </div>
@@ -187,9 +173,9 @@
                   <AccessIcon class="icon" style="fill: white" />
                 </div>
               </template>
-              <template v-slot:top v-if="item.i === '6'">
-                <div class="tile-label">Angular</div>
-                <img src="./assets/angular.png" class="image" />
+              <template v-slot:top>
+                <div v-if="item.i === '6'" class="tile-label">Angular</div>
+                <img v-if="item.i === '6'" src="./assets/angular.png" class="image" />
               </template>
             </MetroTile>
           </div>
