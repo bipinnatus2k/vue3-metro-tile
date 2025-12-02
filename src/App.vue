@@ -40,27 +40,27 @@
               <!-- custom face for each tile in left layout-->
               <template v-slot:front>
                 <div v-if="item.i === '0'">
-                  <img src="./assets/edge.svg" class="icon" />
+                  <EdgeIcon class="icon" style="fill: white" />
                   <div class="tile-label">Microsoft Edge</div>
                 </div>
                 <div v-else-if="item.i === '1'">
-                  <img src="./assets/xbox.svg" class="icon" />
+                  <XboxIcon class="icon" style="fill: white" />
                   <div class="tile-label">Xbox</div>
                 </div>
                 <div v-else-if="item.i === '2'">
-                  <img src="./assets/office.svg" class="icon" />
+                  <OfficeIcon class="icon" style="fill: white" />
                   <div class="tile-label">My Office</div>
                 </div>
                 <div v-else-if="item.i === '3'">
-                  <img src="./assets/oneNote.svg" class="icon" />
+                  <OneNoteIcon class="icon" style="fill: white" />
                   <div class="tile-label">OneNote</div>
                 </div>
                 <div v-else-if="item.i === '4'">
-                  <img src="./assets/powerPoint.svg" class="icon" />
+                  <PowerPointIcon class="icon" style="fill: white" />
                   <div class="tile-label">PowerPoint</div>
                 </div>
                 <div v-else-if="item.i === '5'">
-                  <img src="./assets/cortana.svg" class="icon" />
+                  <CortanaIcon class="icon" style="fill: white" />
                   <div class="tile-label">Cortana</div>
                 </div>
                 <div v-else-if="item.i === '6'">
@@ -81,7 +81,7 @@
                 <div class="store-subtitle">
                     Free&#8314;
                 </div>
-                <img src="./assets/store.svg" class="store-icon-right" />
+                <StoreIcon class="store-icon-right" style="fill: white" />
               </template>
               <template v-slot:top v-if="item.i === '7'">
                 <div class="tile-label">
@@ -94,7 +94,7 @@
                 <div class="store-subtitle">
                     Free&#8314;
                 </div>
-                <img src="./assets/store.svg" class="store-icon-right" />
+                <StoreIcon class="store-icon-right" style="fill: white" />
               </template>
               <template v-slot:bottom v-if="item.i === '7'">
                 <div class="tile-label">
@@ -107,7 +107,7 @@
                 <div class="store-subtitle">
                     Free&#8314;
                 </div>
-                <img src="./assets/store.svg" class="store-icon-right" />
+                <StoreIcon class="store-icon-right" style="fill: white" />
               </template>
             </MetroTile>
           </div>
@@ -151,24 +151,24 @@
               <!-- custom face for each tile in right layout-->
               <template v-slot:front>
                 <div v-if="item.i === '0'">
-                  <img src="./assets/weather.svg" class="icon" />
+                  <WeatherIcon class="icon" style="fill: white" />
                 </div>
                 <div v-else-if="item.i === '1'">
-                  <img src="./assets/settings.svg" class="icon" />
+                  <SettingsIcon class="icon" style="fill: white" />
                 </div>
                 <div v-else-if="item.i === '2'">
-                  <img src="./assets/photo.svg" class="icon" />
+                  <PhotoIcon class="icon" style="fill: white" />
                 </div>
                 <div v-else-if="item.i === '3'">
-                  <img src="./assets/camera.svg" class="icon" />
+                  <CameraIcon class="icon" style="fill: white" />
                 </div>
                 <div v-else-if="item.i === '4'">
                   <div class="tile-label">Excel</div>
-                  <img src="./assets/excel.svg" class="icon" />
+                  <ExcelIcon class="icon" />
                 </div>
                 <div v-else-if="item.i === '5'">
                   <div class="tile-label">View Source on GitHub</div>
-                  <img src="./assets/github.svg" class="icon" />
+                  <GithubIcon class="icon" style="fill: white" />
                 </div>
                 <div v-else-if="item.i === '6'">
                   <div class="tile-label">Vue</div>
@@ -176,15 +176,15 @@
                 </div>
                 <div v-else-if="item.i === '7'">
                   <div class="tile-label">Groove Music</div>
-                  <img src="./assets/groove.svg" class="icon" />
+                  <GrooveIcon class="icon" style="fill: white" />
                 </div>
                 <div v-else-if="item.i === '8'">
                   <div class="tile-label">Google Chrome</div>
-                  <img src="./assets/chrome.svg" class="icon" />
+                  <ChromeIcon class="icon" />
                 </div>
                 <div v-else-if="item.i === '9'">
                   <div class="tile-label">Access</div>
-                  <img src="./assets/access.svg" class="icon" />
+                  <AccessIcon class="icon" style="fill: white" />
                 </div>
               </template>
               <template v-slot:top v-if="item.i === '6'">
@@ -202,6 +202,22 @@
 <script>
 import MetroTile from './components/MetroTile.vue'
 import { GridLayout, GridItem } from 'vue3-grid-layout'
+import EdgeIcon from './assets/edge.svg'
+import XboxIcon from './assets/xbox.svg'
+import OfficeIcon from './assets/office.svg'
+import OneNoteIcon from './assets/oneNote.svg'
+import PowerPointIcon from './assets/powerPoint.svg'
+import CortanaIcon from './assets/cortana.svg'
+import StoreIcon from './assets/store.svg'
+import WeatherIcon from './assets/weather.svg'
+import SettingsIcon from './assets/settings.svg'
+import PhotoIcon from './assets/photo.svg'
+import CameraIcon from './assets/camera.svg'
+import ExcelIcon from './assets/excel.svg'
+import GithubIcon from './assets/github.svg'
+import GrooveIcon from './assets/groove.svg'
+import ChromeIcon from './assets/chrome.svg'
+import AccessIcon from './assets/access.svg'
 
 const BASE_LEN = 65;
 const MARGIN = 3;
@@ -213,6 +229,22 @@ export default {
     MetroTile,
     GridLayout,
     GridItem,
+    EdgeIcon,
+    XboxIcon,
+    OfficeIcon,
+    OneNoteIcon,
+    PowerPointIcon,
+    CortanaIcon,
+    StoreIcon,
+    WeatherIcon,
+    SettingsIcon,
+    PhotoIcon,
+    CameraIcon,
+    ExcelIcon,
+    GithubIcon,
+    GrooveIcon,
+    ChromeIcon,
+    AccessIcon
   },
   data: () => ({
     BASE_LEN,
