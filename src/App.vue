@@ -147,9 +147,43 @@ export default {
     redirect() {
       window.open(REPO_URL, '_blank');
       // window.location.href = REPO_URL;
+    },
+    getTileActions() {
+      return {
+        L0: () => window.open('https://www.microsoft.com/edge', '_blank'),
+        L1: () => window.open('https://www.xbox.com/', '_blank'),
+        L2: () => window.open('https://www.office.com/', '_blank'),
+        L3: () => window.open('https://www.onenote.com/', '_blank'),
+        L4: () => window.open('https://www.microsoft.com/microsoft-365/powerpoint', '_blank'),
+        L5: () => window.open('https://www.bing.com/', '_blank'),
+        L6: () => alert(`Today is ${new Date().toDateString()}`),
+        L7: () => this.setRotateX('L7', 'tilesLeft', 'rotateIndex1', this.rotateArray1),
+        R0: () => window.open('https://www.weather.com/', '_blank'),
+        R1: () => window.open('https://support.microsoft.com/windows', '_blank'),
+        R2: () => window.open('https://unsplash.com/', '_blank'),
+        R3: () => window.open('https://learn.microsoft.com/windows/camera/', '_blank'),
+        R4: () => window.open('https://www.microsoft.com/microsoft-365/excel', '_blank'),
+        R5: () => window.open(REPO_URL, '_blank'),
+        R6: () => this.setRotateX('R6', 'tilesRight', 'rotateIndex2', this.rotateArray2),
+        R7: () => window.open('https://www.microsoft.com/store/', '_blank'),
+        R8: () => window.open('https://www.google.com/chrome/', '_blank'),
+        R9: () => window.open('https://www.microsoft.com/microsoft-365/access', '_blank')
+      }
+    },
+    applyClickHandlers() {
+      const actions = this.getTileActions()
+      this.tilesLeft = this.tilesLeft.map(t => ({
+        ...t,
+        on: { click: actions[t.i] || (() => this.setRotateX(t.i, 'tilesLeft', 'rotateIndex1', [-90])) }
+      }))
+      this.tilesRight = this.tilesRight.map(t => ({
+        ...t,
+        on: { click: actions[t.i] || (() => this.setRotateX(t.i, 'tilesRight', 'rotateIndex2', [-90])) }
+      }))
     }
   },
   mounted() {
+    this.applyClickHandlers()
     this.interval1 = setInterval(
       () => {
         this.setRotateX('L7', 'tilesLeft', 'rotateIndex1', this.rotateArray1);
