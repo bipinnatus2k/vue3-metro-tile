@@ -8,6 +8,10 @@
     :backStyle="backStyle"
     :bottomStyle="bottomStyle"
     :perspective="perspective"
+    v-bind="$attrs"
+    @click="$emit('click', $event)"
+    @dblclick="$emit('dblclick', $event)"
+    @contextmenu="$emit('contextmenu', $event)"
   >
     <template #front>
       <div class="tile-label">{{ frontLabel }}</div>
@@ -26,6 +30,8 @@ import MetroTile from '../MetroTile.vue'
 export default {
   name: 'ImageFlipTile',
   components: { MetroTile },
+  inheritAttrs: false,
+  emits: ['click','dblclick','contextmenu'],
   props: {
     width: { type: Number, required: true },
     height: { type: Number, required: true },
@@ -45,4 +51,3 @@ export default {
 
 <style>
 </style>
-

@@ -4,6 +4,10 @@
     :height="height"
     :rotateX="rotateX"
     :faceStyle="{ 'background-color': faceColor }"
+    v-bind="$attrs"
+    @click="$emit('click', $event)"
+    @dblclick="$emit('dblclick', $event)"
+    @contextmenu="$emit('contextmenu', $event)"
   >
     <template #front>
       <component :is="icon" class="icon" :style="iconStyle" />
@@ -18,6 +22,8 @@ import MetroTile from '../MetroTile.vue'
 export default {
   name: 'IconTile',
   components: { MetroTile },
+  inheritAttrs: false,
+  emits: ['click','dblclick','contextmenu'],
   props: {
     width: { type: Number, required: true },
     height: { type: Number, required: true },
@@ -37,4 +43,3 @@ export default {
 
 <style>
 </style>
-

@@ -6,6 +6,8 @@
     @mouseup="onMouseUp($event)"
     @mouseleave="onMouseLeave"
     @touchmove.prevent="onTouchMove($event)"
+    @click="onTileClick($event)"
+    @contextmenu.prevent="onContextMenu($event)"
     ref="scene">
     <div :style="boxContainerStyle">
       <div :style="frontFaceStyle">
@@ -39,6 +41,7 @@
 <script>
 export default {
   name: 'MetroTile',
+  emits: ['click', 'dblclick', 'contextmenu', 'touchmove'],
   props: {
     faceStyle: {
       type: Object
@@ -108,6 +111,11 @@ export default {
       hoverY: 0,
       mouseDownX: 0,
       mouseDownY: 0,
+      mouseDownTs: 0,
+      lastClickTs: 0,
+      lastClickX: 0,
+      lastClickY: 0,
+      clickTimer: null,
       isHover: false,
       isMouseDown: false,
       isAnimating: false
@@ -275,19 +283,17 @@ export default {
       const relativePos = this.getRelativePos2Scene(event.pageX, event.pageY);
       this.mouseDownX = event.pageX;
       this.mouseDownY = event.pageY;
+      this.mouseDownTs = Date.now();
       this.tiltTile(relativePos);
       this.clickGlare(relativePos);
       this.setMouseDown(true);
     },
 
     onMouseUp(event) {
-      // only emit click when mousedown and mouseup 
-      // are at the same position
-      if (
-        this.mouseDownX === event.pageX &&
-        this.mouseDownY === event.pageY
-      ) {
-        this.$emit('click', event);
+      if (event && event.button !== undefined && event.button !== 0) {
+        this.recoverTile();
+        this.setMouseDown(false);
+        return;
       }
       this.recoverTile();
       this.setMouseDown(false);
@@ -348,6 +354,46 @@ export default {
     // set click variable
     setMouseDown(state) {
       this.isMouseDown = state;
+    },
+    onTileClick(event) {
+      if (event && event.button !== undefined && event.button !== 0) return;
+      const x = (event.pageX ?? this.mouseDownX);
+      const y = (event.pageY ?? this.mouseDownY);
+      const dxDown = x - this.mouseDownX;
+      const dyDown = y - this.mouseDownY;
+      const distDown = Math.hypot(dxDown, dyDown);
+      const timeDown = Date.now() - this.mouseDownTs;
+      const CLICK_MOVE_TOLERANCE = 3; // px
+      const CLICK_TIME_TOLERANCE = 500; // ms
+      if (distDown > CLICK_MOVE_TOLERANCE || timeDown > CLICK_TIME_TOLERANCE) {
+        return;
+      }
+      const now = Date.now();
+      const dblWindow = 350; // ms
+      const dxLast = x - this.lastClickX;
+      const dyLast = y - this.lastClickY;
+      const distLast = Math.hypot(dxLast, dyLast);
+      if (this.lastClickTs && (now - this.lastClickTs) <= dblWindow && distLast <= CLICK_MOVE_TOLERANCE) {
+        if (this.clickTimer) {
+          clearTimeout(this.clickTimer);
+          this.clickTimer = null;
+        }
+        this.lastClickTs = 0;
+        this.$emit('dblclick', event);
+        return;
+      }
+      this.lastClickTs = now;
+      this.lastClickX = x;
+      this.lastClickY = y;
+      if (!this.clickTimer) {
+        this.clickTimer = setTimeout(() => {
+          this.$emit('click', event);
+          this.clickTimer = null;
+        }, dblWindow);
+      }
+    },
+    onContextMenu(event) {
+      this.$emit('contextmenu', event);
     }
   }
 }

@@ -4,6 +4,10 @@
     :height="height"
     :rotateX="rotateX"
     :faceStyle="{ 'background-color': faceColor }"
+    v-bind="$attrs"
+    @click="$emit('click', $event)"
+    @dblclick="$emit('dblclick', $event)"
+    @contextmenu="$emit('contextmenu', $event)"
   >
     <template #front>
       <div class="tile-label">Microsoft Store</div>
@@ -36,6 +40,8 @@ import StoreIcon from '../../assets/store.svg'
 export default {
   name: 'StoreFlipTile',
   components: { MetroTile, StoreIcon },
+  inheritAttrs: false,
+  emits: ['click','dblclick','contextmenu'],
   props: {
     width: { type: Number, required: true },
     height: { type: Number, required: true },
@@ -56,4 +62,3 @@ export default {
 
 <style>
 </style>
-

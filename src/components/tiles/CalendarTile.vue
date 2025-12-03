@@ -4,6 +4,10 @@
     :height="height"
     :rotateX="0"
     :faceStyle="{ 'background-color': faceColor }"
+    v-bind="$attrs"
+    @click="$emit('click', $event)"
+    @dblclick="$emit('dblclick', $event)"
+    @contextmenu="$emit('contextmenu', $event)"
   >
     <template #front>
       <div class="calendar">
@@ -30,6 +34,8 @@ const weekDayMap = {
 export default {
   name: 'CalendarTile',
   components: { MetroTile },
+  inheritAttrs: false,
+  emits: ['click','dblclick','contextmenu'],
   props: {
     width: { type: Number, required: true },
     height: { type: Number, required: true },
@@ -46,4 +52,3 @@ export default {
 
 <style>
 </style>
-

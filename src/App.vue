@@ -148,8 +148,8 @@ export default {
       window.open(REPO_URL, '_blank');
       // window.location.href = REPO_URL;
     },
-    getTileActions() {
-      return {
+    getTileActionMaps() {
+      const click = {
         L0: () => window.open('https://www.microsoft.com/edge', '_blank'),
         L1: () => window.open('https://www.xbox.com/', '_blank'),
         L2: () => window.open('https://www.office.com/', '_blank'),
@@ -169,16 +169,65 @@ export default {
         R8: () => window.open('https://www.google.com/chrome/', '_blank'),
         R9: () => window.open('https://www.microsoft.com/microsoft-365/access', '_blank')
       }
+      const dblclick = {
+        L0: () => this.setRotateX('L0', 'tilesLeft', 'rotateIndex1', [-90,-90]),
+        L1: () => this.setRotateX('L1', 'tilesLeft', 'rotateIndex1', [-90,-90]),
+        L2: () => this.setRotateX('L2', 'tilesLeft', 'rotateIndex1', [-90,-90]),
+        L3: () => this.setRotateX('L3', 'tilesLeft', 'rotateIndex1', [-90,-90]),
+        L4: () => this.setRotateX('L4', 'tilesLeft', 'rotateIndex1', [-90,-90]),
+        L5: () => this.setRotateX('L5', 'tilesLeft', 'rotateIndex1', [-90,-90]),
+        L6: () => alert('Calendar opened'),
+        L7: () => { this.setRotateX('L7', 'tilesLeft', 'rotateIndex1', this.rotateArray1); this.setRotateX('L7', 'tilesLeft', 'rotateIndex1', this.rotateArray1); },
+        R0: () => this.setRotateX('R0', 'tilesRight', 'rotateIndex2', [-90,-90]),
+        R1: () => this.setRotateX('R1', 'tilesRight', 'rotateIndex2', [-90,-90]),
+        R2: () => this.setRotateX('R2', 'tilesRight', 'rotateIndex2', [-90,-90]),
+        R3: () => this.setRotateX('R3', 'tilesRight', 'rotateIndex2', [-90,-90]),
+        R4: () => alert('Excel tile action'),
+        R5: () => window.open(REPO_URL, '_blank'),
+        R6: () => { this.setRotateX('R6', 'tilesRight', 'rotateIndex2', this.rotateArray2); this.setRotateX('R6', 'tilesRight', 'rotateIndex2', this.rotateArray2); },
+        R7: () => alert('Groove Music tile action'),
+        R8: () => alert('Chrome tile action'),
+        R9: () => alert('Access tile action')
+      }
+      const contextmenu = {
+        L0: () => alert('Edge context menu'),
+        L1: () => alert('Xbox context menu'),
+        L2: () => alert('Office context menu'),
+        L3: () => alert('OneNote context menu'),
+        L4: () => alert('PowerPoint context menu'),
+        L5: () => alert('Cortana context menu'),
+        L6: () => alert('Calendar context menu'),
+        L7: () => alert('Store context menu'),
+        R0: () => alert('Weather context menu'),
+        R1: () => alert('Settings context menu'),
+        R2: () => alert('Photo context menu'),
+        R3: () => alert('Camera context menu'),
+        R4: () => alert('Excel context menu'),
+        R5: () => alert('Github context menu'),
+        R6: () => alert('Frameworks flip tile context menu'),
+        R7: () => alert('Groove Music context menu'),
+        R8: () => alert('Chrome context menu'),
+        R9: () => alert('Access context menu')
+      }
+      return { click, dblclick, contextmenu }
     },
     applyClickHandlers() {
-      const actions = this.getTileActions()
+      const { click, dblclick, contextmenu } = this.getTileActionMaps()
       this.tilesLeft = this.tilesLeft.map(t => ({
         ...t,
-        on: { click: actions[t.i] || (() => this.setRotateX(t.i, 'tilesLeft', 'rotateIndex1', [-90])) }
+        on: {
+          click: click[t.i] || (() => this.setRotateX(t.i, 'tilesLeft', 'rotateIndex1', [-90])),
+          dblclick: dblclick[t.i] || (() => this.setRotateX(t.i, 'tilesLeft', 'rotateIndex1', [-90,-90])),
+          contextmenu: contextmenu[t.i] || (() => alert(`${t.i} context menu`))
+        }
       }))
       this.tilesRight = this.tilesRight.map(t => ({
         ...t,
-        on: { click: actions[t.i] || (() => this.setRotateX(t.i, 'tilesRight', 'rotateIndex2', [-90])) }
+        on: {
+          click: click[t.i] || (() => this.setRotateX(t.i, 'tilesRight', 'rotateIndex2', [-90])),
+          dblclick: dblclick[t.i] || (() => this.setRotateX(t.i, 'tilesRight', 'rotateIndex2', [-90,-90])),
+          contextmenu: contextmenu[t.i] || (() => alert(`${t.i} context menu`))
+        }
       }))
     }
   },
