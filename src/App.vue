@@ -10,184 +10,31 @@
       *click to animate or drag to rearrange
     </div>
 
-    <div class="grid-layout-container margin-right">
-      <grid-layout
-                  :layout="layoutLeft"
-                  :col-num="6"
-                  :colWidth="BASE_LEN"
-                  :row-height="BASE_LEN"
-                  :is-draggable="true"
-                  :is-resizable="false"
-                  :is-mirrored="false"
-                  :vertical-compact="true"
-                  :margin="[0, 0]"
-                  :use-css-transforms="true"
-      >
-        <grid-item v-for="item in layoutLeft"
-                   :x="item.x"
-                   :y="item.y"
-                   :w="item.w"
-                   :h="item.h"
-                   :i="item.i"
-                   :key="item.i">
-          <div class="container">
-            <MetroTile 
-                :width="item.width"
-                :height="item.height"
-                :length="item.length"
-                :rotateX="item.rotateX"
-                :faceStyle="item.faceStyle">
-              <!-- custom face for each tile in left layout-->
-              <template v-slot:front>
-                <div v-if="item.i === 'L0'">
-                  <EdgeIcon class="icon" style="fill: white" />
-                  <div class="tile-label">Microsoft Edge</div>
-                </div>
-                <div v-else-if="item.i === 'L1'">
-                  <XboxIcon class="icon" style="fill: white" />
-                  <div class="tile-label">Xbox</div>
-                </div>
-                <div v-else-if="item.i === 'L2'">
-                  <OfficeIcon class="icon" style="fill: white" />
-                  <div class="tile-label">My Office</div>
-                </div>
-                <div v-else-if="item.i === 'L3'">
-                  <OneNoteIcon class="icon" style="fill: white" />
-                  <div class="tile-label">OneNote</div>
-                </div>
-                <div v-else-if="item.i === 'L4'">
-                  <PowerPointIcon class="icon" style="fill: white" />
-                  <div class="tile-label">PowerPoint</div>
-                </div>
-                <div v-else-if="item.i === 'L5'">
-                  <CortanaIcon class="icon" style="fill: white" />
-                  <div class="tile-label">Cortana</div>
-                </div>
-                <div v-else-if="item.i === 'L6'">
-                  <div class="calendar">
-                    <div class="calendar-week-day">{{weekDay}}</div>
-                    <div class="calendar-month-day">{{monthDay}}</div>
-                  </div>
-                </div>
-                <div v-else-if="item.i === 'L7'">
-                  <div class="tile-label">Microsoft Store</div>
-                  <img src="https://user-images.githubusercontent.com/6414178/45696034-3fd14280-bb95-11e8-8c45-cd2020fabefc.png" class="store-cover-img" />
-                  <div class="store-title">Cyberpunk 2077</div>
-                  <div class="store-subtitle">Free&#8314;</div>
-                  <StoreIcon class="store-icon-right" style="fill: white" />
-                </div>
-              </template>
-              <template v-slot:top>
-                <div v-if="item.i === 'L7'">
-                  <div class="tile-label">Microsoft Store</div>
-                  <img src="https://user-images.githubusercontent.com/6414178/45696084-56779980-bb95-11e8-87ac-817bf448cd4f.png" class="store-cover-img" />
-                  <div class="store-title">Half-Life 3: Episode 1</div>
-                  <div class="store-subtitle">Free&#8314;</div>
-                  <StoreIcon class="store-icon-right" style="fill: white" />
-                </div>
-              </template>
-              <template v-slot:bottom>
-                <div v-if="item.i === 'L7'">
-                  <div class="tile-label">Microsoft Store</div>
-                  <img src="https://user-images.githubusercontent.com/6414178/45696072-4eb7f500-bb95-11e8-8e7c-ccb0099e5161.png" class="store-cover-img" />
-                  <div class="store-title">Grand Theft Auto VI</div>
-                  <div class="store-subtitle">Free&#8314;</div>
-                  <StoreIcon class="store-icon-right" style="fill: white" />
-                </div>
-              </template>
-            </MetroTile>
-          </div>
-        </grid-item>
-      </grid-layout>
-    </div>
+    <MetroTileLayout
+      class="grid-layout-container margin-right"
+      :tiles="tilesLeft"
+      :col-num="6"
+      :colWidth="BASE_LEN"
+      :row-height="BASE_LEN"
+    />
 
-    <div class="grid-layout-container">
-      <grid-layout
-                  :layout="layoutRight"
-                  :col-num="6"
-                  :colWidth="BASE_LEN"
-                  :row-height="BASE_LEN"
-                  :is-draggable="true"
-                  :is-resizable="false"
-                  :is-mirrored="false"
-                  :vertical-compact="true"
-                  :margin="[0, 0]"
-                  :use-css-transforms="true"
-      >
-        <grid-item v-for="item in layoutRight"
-                   :x="item.x"
-                   :y="item.y"
-                   :w="item.w"
-                   :h="item.h"
-                   :i="item.i"
-                   :key="item.i">
-          <div class="container">
-            <MetroTile 
-                :width="item.width"
-                :height="item.height"
-                :length="item.length"
-                :rotateX="item.rotateX"
-                :faceStyle="item.faceStyle"
-                :frontStyle="item.frontStyle"
-                :topStyle="item.topStyle"
-                :backStyle="item.backStyle"
-                :bottomStyle="item.bottomStyle"
-                :perspective="item.perspective"
-                v-on="item.i === 'R5' ? {click: redirect} : {}">
-              <!-- custom face for each tile in right layout-->
-              <template v-slot:front>
-                <div v-if="item.i === 'R0'">
-                  <WeatherIcon class="icon" style="fill: white" />
-                </div>
-                <div v-else-if="item.i === 'R1'">
-                  <SettingsIcon class="icon" style="fill: white" />
-                </div>
-                <div v-else-if="item.i === 'R2'">
-                  <PhotoIcon class="icon" style="fill: white" />
-                </div>
-                <div v-else-if="item.i === 'R3'">
-                  <CameraIcon class="icon" style="fill: white" />
-                </div>
-                <div v-else-if="item.i === 'R4'">
-                  <div class="tile-label">Excel</div>
-                  <ExcelIcon class="icon" />
-                </div>
-                <div v-else-if="item.i === 'R5'">
-                  <div class="tile-label">View Source on GitHub</div>
-                  <GithubIcon class="icon" style="fill: white" />
-                </div>
-                <div v-else-if="item.i === 'R6'">
-                  <div class="tile-label">Vue</div>
-                  <img src="https://user-images.githubusercontent.com/6414178/45696077-51b2e580-bb95-11e8-91ab-097cc1d1b89d.png" class="image" />
-                </div>
-                <div v-else-if="item.i === 'R7'">
-                  <div class="tile-label">Groove Music</div>
-                  <GrooveIcon class="icon" style="fill: white" />
-                </div>
-                <div v-else-if="item.i === 'R8'">
-                  <div class="tile-label">Google Chrome</div>
-                  <ChromeIcon class="icon" />
-                </div>
-                <div v-else-if="item.i === 'R9'">
-                  <div class="tile-label">Access</div>
-                  <AccessIcon class="icon" style="fill: white" />
-                </div>
-              </template>
-              <template v-slot:top>
-                <div v-if="item.i === 'R6'" class="tile-label">Angular</div>
-                <img v-if="item.i === 'R6'" src="./assets/angular.png" class="image" />
-              </template>
-            </MetroTile>
-          </div>
-        </grid-item>
-      </grid-layout>
-    </div>
+    <MetroTileLayout
+      class="grid-layout-container"
+      :tiles="tilesRight"
+      :col-num="6"
+      :colWidth="BASE_LEN"
+      :row-height="BASE_LEN"
+    />
   </div>
 </template>
 
 <script>
 import MetroTile from './components/MetroTile.vue'
-import { GridLayout, GridItem } from 'vue3-grid-layout'
+import MetroTileLayout from './components/MetroTileLayout.vue'
+import IconTile from './components/tiles/IconTile.vue'
+import CalendarTile from './components/tiles/CalendarTile.vue'
+import StoreFlipTile from './components/tiles/StoreFlipTile.vue'
+import ImageFlipTile from './components/tiles/ImageFlipTile.vue'
 import EdgeIcon from './assets/edge.svg'
 import XboxIcon from './assets/xbox.svg'
 import OfficeIcon from './assets/office.svg'
@@ -204,6 +51,7 @@ import GithubIcon from './assets/github.svg'
 import GrooveIcon from './assets/groove.svg'
 import ChromeIcon from './assets/chrome.svg'
 import AccessIcon from './assets/access.svg'
+import angularPng from './assets/angular.png'
 
 const BASE_LEN = 65;
 const MARGIN = 3;
@@ -213,8 +61,11 @@ export default {
   name: 'app',
   components: {
     MetroTile,
-    GridLayout,
-    GridItem,
+    MetroTileLayout,
+    IconTile,
+    CalendarTile,
+    StoreFlipTile,
+    ImageFlipTile,
     EdgeIcon,
     XboxIcon,
     OfficeIcon,
@@ -234,278 +85,64 @@ export default {
   },
   data: () => ({
     BASE_LEN,
-    layoutLeft: [
-      {
-        x: 0,
-        y: 0,
-        w: 4,
-        h: 2,
-        i: "L0",
-        width: BASE_LEN*4 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
+    tilesLeft: [
+      { x: 0, y: 0, w: 4, h: 2, i: 'L0', component: IconTile, props: { label: 'Microsoft Edge', icon: EdgeIcon, faceColor: '#1E90FF' } },
+      { x: 2, y: 2, w: 4, h: 2, i: 'L1', component: IconTile, props: { label: 'Xbox', icon: XboxIcon, faceColor: '#228b22' } },
+      { x: 0, y: 4, w: 4, h: 2, i: 'L2', component: IconTile, props: { label: 'My Office', icon: OfficeIcon, faceColor: '#ff4500' } },
+      { x: 4, y: 0, w: 2, h: 2, i: 'L3', component: IconTile, props: { label: 'OneNote', icon: OneNoteIcon, faceColor: '#9400d3' } },
+      { x: 4, y: 4, w: 2, h: 2, i: 'L4', component: IconTile, props: { label: 'PowerPoint', icon: PowerPointIcon, faceColor: '#ffa07a' } },
+      { x: 0, y: 2, w: 2, h: 2, i: 'L5', component: IconTile, props: { label: 'Cortana', icon: CortanaIcon, faceColor: '#1E90FF' } },
+      { x: 0, y: 6, w: 2, h: 2, i: 'L6', component: CalendarTile, props: { faceColor: '#1E90FF' } },
+      { x: 2, y: 6, w: 4, h: 2, i: 'L7', component: StoreFlipTile, props: {
         rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-       },
-      {
-        x: 2,
-        y: 2,
-        w: 4,
-        h: 2,
-        i: "L1",
-        width: BASE_LEN*4 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#228b22'
-        }
-      },
-      {
-        x: 0,
-        y: 4,
-        w: 4,
-        h: 2,
-        i: "L2",
-        width: BASE_LEN*4 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#ff4500'
-        }
-      },
-      {
-        x: 4,
-        y: 0,
-        w: 2,
-        h: 2,
-        i: "L3",
-        width: BASE_LEN*2 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#9400d3'
-        }
-      },
-      {
-        x: 4,
-        y: 4,
-        w: 2,
-        h: 2,
-        i: "L4",
-        width: BASE_LEN*2 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#ffa07a'
-        }
-      },
-      {
-        x: 0,
-        y: 2,
-        w: 2,
-        h: 2,
-        i: "L5",
-        width: BASE_LEN*2 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-      },
-      {
-        x: 0,
-        y: 6,
-        w: 2,
-        h: 2,
-        i: "L6",
-        width: BASE_LEN*2 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-      },
-      {
-        x: 2,
-        y: 6,
-        w: 4,
-        h: 2,
-        i: "L7",
-        width: BASE_LEN*4 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-      }
+        faceColor: '#1E90FF',
+        frontImg: 'https://user-images.githubusercontent.com/6414178/45696034-3fd14280-bb95-11e8-8c45-cd2020fabefc.png',
+        frontTitle: 'Cyberpunk 2077',
+        frontSubtitle: 'Free⁺',
+        topImg: 'https://user-images.githubusercontent.com/6414178/45696084-56779980-bb95-11e8-87ac-817bf448cd4f.png',
+        topTitle: 'Half-Life 3: Episode 1',
+        topSubtitle: 'Free⁺',
+        bottomImg: 'https://user-images.githubusercontent.com/6414178/45696072-4eb7f500-bb95-11e8-8e7c-ccb0099e5161.png',
+        bottomTitle: 'Grand Theft Auto VI',
+        bottomSubtitle: 'Free⁺'
+      } }
     ],
-    layoutRight: [
-      {
-        x: 0,
-        y: 0,
-        w: 1,
-        h: 1,
-        i: "R0",
-        width: BASE_LEN - MARGIN*2,
-        height: BASE_LEN - MARGIN*2,
+    tilesRight: [
+      { x: 0, y: 0, w: 1, h: 1, i: 'R0', component: IconTile, props: { icon: WeatherIcon, faceColor: '#1E90FF' } },
+      { x: 1, y: 0, w: 1, h: 1, i: 'R1', component: IconTile, props: { icon: SettingsIcon, faceColor: '#1E90FF' } },
+      { x: 1, y: 1, w: 1, h: 1, i: 'R2', component: IconTile, props: { icon: PhotoIcon, faceColor: '#1E90FF' } },
+      { x: 0, y: 1, w: 1, h: 1, i: 'R3', component: IconTile, props: { icon: CameraIcon, faceColor: '#1E90FF' } },
+      { x: 2, y: 0, w: 4, h: 2, i: 'R4', component: IconTile, props: { label: 'Excel', icon: ExcelIcon, faceColor: '#3cb371' } },
+      { x: 0, y: 2, w: 4, h: 4, i: 'R5', component: IconTile, props: { label: 'View Source on GitHub', icon: GithubIcon, faceColor: '#000' }, on: { click: () => window.open(REPO_URL, '_blank') } },
+      { x: 4, y: 2, w: 2, h: 2, i: 'R6', component: ImageFlipTile, props: {
         rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-      },
-      {
-        x: 1,
-        y: 0,
-        w: 1,
-        h: 1,
-        i: "R1",
-        width: BASE_LEN - MARGIN*2,
-        height: BASE_LEN - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-      },
-      {
-        x: 1,
-        y: 1,
-        w: 1,
-        h: 1,
-        i: "R2",
-        width: BASE_LEN - MARGIN*2,
-        height: BASE_LEN - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-      },
-      {
-        x: 0,
-        y: 1,
-        w: 1,
-        h: 1,
-        i: "R3",
-        width: BASE_LEN - MARGIN*2,
-        height: BASE_LEN - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#1E90FF'
-        }
-      },
-      {
-        x: 2,
-        y: 0,
-        w: 4,
-        h: 2,
-        i: "R4",
-        width: BASE_LEN*4 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#3cb371'
-        }
-      },
-      {
-        x: 0,
-        y: 2,
-        w: 4,
-        h: 4,
-        i: "R5",
-        width: BASE_LEN*4 - MARGIN*2,
-        height: BASE_LEN*4 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#000'
-        }
-      },
-      {
-        x: 4,
-        y: 2,
-        w: 2,
-        h: 2,
-        i: "R6",
-        width: BASE_LEN*2 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        frontStyle: {
-          'background-color': '#8a2be2'
-        },
-        topStyle: {
-          'background-color': '#1E90FF'
-        },
-        backStyle: {
-          'background-color': 'yellow'
-        },
-        bottomStyle: {
-          'background-color': 'green'
-        },
+        frontLabel: 'Vue',
+        frontImg: 'https://user-images.githubusercontent.com/6414178/45696077-51b2e580-bb95-11e8-91ab-097cc1d1b89d.png',
+        topLabel: 'Angular',
+        topImg: angularPng,
+        frontStyle: { 'background-color': '#8a2be2' },
+        topStyle: { 'background-color': '#1E90FF' },
+        backStyle: { 'background-color': 'yellow' },
+        bottomStyle: { 'background-color': 'green' },
         perspective: 0
-      },
-      {
-        x: 4,
-        y: 4,
-        w: 2,
-        h: 2,
-        i: "R7",
-        width: BASE_LEN*2 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#4169e1'
-        }
-      },
-      {
-        x: 0,
-        y: 6,
-        w: 4,
-        h: 2,
-        i: "R8",
-        width: BASE_LEN*4 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#4169e1'
-        }
-      },
-      {
-        x: 4,
-        y: 6,
-        w: 2,
-        h: 2,
-        i: "R9",
-        width: BASE_LEN*2 - MARGIN*2,
-        height: BASE_LEN*2 - MARGIN*2,
-        rotateX: 0,
-        faceStyle: {
-          'background-color': '#cd5c5c'
-        }
-      }
+      } },
+      { x: 4, y: 4, w: 2, h: 2, i: 'R7', component: IconTile, props: { label: 'Groove Music', icon: GrooveIcon, faceColor: '#4169e1' } },
+      { x: 0, y: 6, w: 4, h: 2, i: 'R8', component: IconTile, props: { label: 'Google Chrome', icon: ChromeIcon, faceColor: '#4169e1' } },
+      { x: 4, y: 6, w: 2, h: 2, i: 'R9', component: IconTile, props: { label: 'Access', icon: AccessIcon, faceColor: '#cd5c5c' } }
     ],
-    weekDay: (() => {
-      const weekDayMap = {
-        0: 'Sunday',
-        1: 'Monday',
-        2: 'Tuesday',
-        3: 'Wednesday',
-        4: 'Thursday',
-        5: 'Friday',
-        6: 'Saturday'
-      }
-      return weekDayMap[new Date().getDay()];
-    })(),
-    monthDay: (() => {
-      return new Date().getDate();
-    })(),
     rotateIndex1: 0,  
     rotateArray1: [-90, 90, 90, -90],  
     rotateIndex2: 0,  
     rotateArray2: [-90, 90],
   }),
   methods: {
-    setRotateX(layoutItem, rotateIndexName, rotateArray) {
-      layoutItem.rotateX += rotateArray[this[rotateIndexName] % rotateArray.length];
-      this[rotateIndexName] += 1;
+    setRotateX(tileId, listName, rotateIndexName, rotateArray) {
+      const list = this[listName]
+      const target = list.find(t => t.i === tileId)
+      if (target && target.props) {
+        target.props.rotateX = (target.props.rotateX || 0) + rotateArray[this[rotateIndexName] % rotateArray.length]
+        this[rotateIndexName] += 1
+      }
     },
     redirect() {
       window.open(REPO_URL, '_blank');
@@ -515,11 +152,11 @@ export default {
   mounted() {
     this.interval1 = setInterval(
       () => {
-        this.setRotateX(this.layoutLeft[7], 'rotateIndex1', this.rotateArray1);
+        this.setRotateX('L7', 'tilesLeft', 'rotateIndex1', this.rotateArray1);
       }, 3000);
     this.interval2 = setInterval(
       () => {
-        this.setRotateX(this.layoutRight[6], 'rotateIndex2', this.rotateArray2);
+        this.setRotateX('R6', 'tilesRight', 'rotateIndex2', this.rotateArray2);
       }, 5000);
   },
   beforeUnmount() {
